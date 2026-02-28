@@ -1,0 +1,26 @@
+(function(){
+  const badge = document.getElementById('openBadge');
+
+  if (badge) {
+    const now = new Date();
+    const minutes = now.getHours() * 60 + now.getMinutes();
+    const open = 11 * 60;
+    const close = 20 * 60 + 30;
+
+    const isOpen = minutes >= open && minutes <= close;
+
+    badge.textContent = isOpen ? 'Abierto ahora (según tu hora)' : 'Cerrado ahora (según tu hora)';
+    badge.classList.remove('badge-open', 'badge-closed');
+    badge.classList.add(isOpen ? 'badge-open' : 'badge-closed');
+  }
+
+  // Trae dirección desde backend (si existe /api/info)
+  fetch('/api/info')
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!data) return;
+      const el = document.getElementById('apiAddress');
+      if (el && data.direccion) el.textContent = data.direccion;
+    })
+    .catch(()=>{});
+})();

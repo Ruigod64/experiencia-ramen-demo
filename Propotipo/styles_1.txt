@@ -1,0 +1,279 @@
+:root{
+    /* Sakura / Japón + México */
+    --bg:#0a0b10;
+    --card: rgba(18, 18, 28, .72);
+    --muted:#b7b3c6;
+    --text:#f5f2fb;
+
+    --sakura:#f7b2c4;
+    --sakura2:#ffd3df;
+    --torii:#e11d48;     /* rojo tipo torii */
+    --washi:#fff4f6;     /* crema papel washi */
+    --matcha:#16a34a;    /* guiño México */
+    --ink:#0b0f14;
+
+    --line:rgba(247,178,196,.22);
+    --shadow: 0 18px 60px rgba(0,0,0,.55);
+    --r:18px;
+    --max:1120px;
+    --font: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+
+    /* Para estados del badge */
+    --ok: rgba(34,197,94,.10);
+    --ok-border: rgba(34,197,94,.35);
+    --bad: rgba(239,68,68,.10);
+    --bad-border: rgba(239,68,68,.35);
+}
+
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--text);
+    background:
+            radial-gradient(900px 600px at 12% 8%, rgba(247,178,196,.22), transparent 55%),
+            radial-gradient(900px 600px at 90% 20%, rgba(225,29,72,.16), transparent 60%),
+            radial-gradient(700px 520px at 65% 85%, rgba(22,163,74,.10), transparent 55%),
+            linear-gradient(180deg, rgba(255,244,246,.04), transparent 40%),
+            var(--bg);
+}
+
+.container{max-width:var(--max); margin:0 auto; padding:22px;}
+a{color:inherit}
+
+.nav{
+    position:sticky; top:0; z-index:10;
+    backdrop-filter: blur(12px);
+    background: rgba(10,11,16,.62);
+    border-bottom:1px solid var(--line);
+}
+.nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px; padding:12px 22px; max-width:var(--max); margin:0 auto;
+}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none}
+.logo{
+    width:42px; height:42px; border-radius:14px;
+    background: conic-gradient(from 210deg, var(--sakura), var(--torii), rgba(255,244,246,.35));
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(255,244,246,.14);
+}
+.brand strong{font-size:16px}
+.brand span{display:block; font-size:12px; color:var(--muted)}
+
+/* México × Japón mini badge */
+.mxjp{
+    display:flex; align-items:center; gap:10px;
+    padding:8px 10px;
+    border:1px solid rgba(255,244,246,.14);
+    background: rgba(18,18,28,.45);
+    border-radius: 999px;
+}
+.mxjp .tag{
+    font-size:12px; color:var(--washi);
+    opacity:.92;
+}
+.flag{
+    width:28px; height:18px;
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid rgba(255,244,246,.18);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    flex: 0 0 auto;
+}
+.nav-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+
+.btn{
+    border:1px solid rgba(255,244,246,.16);
+    background: rgba(18,18,28,.62);
+    color:var(--text);
+    padding:10px 14px; border-radius:14px;
+    text-decoration:none; cursor:pointer;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease, box-shadow .12s ease;
+    display:inline-flex; align-items:center; gap:8px;
+}
+.btn:hover{
+    transform: translateY(-1px);
+    border-color: rgba(247,178,196,.40);
+    background: rgba(18,18,28,.82);
+    box-shadow: 0 14px 40px rgba(0,0,0,.35);
+}
+.btn.primary{
+    border-color: rgba(247,178,196,.45);
+    background: linear-gradient(135deg, rgba(247,178,196,.20), rgba(225,29,72,.16));
+}
+
+.card{
+    background: var(--card);
+    border:1px solid rgba(255,244,246,.14);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+}
+
+.hero{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap:18px;
+    padding:22px 0 10px;
+}
+@media (max-width: 900px){ .hero{grid-template-columns:1fr} }
+
+.hero-left{padding:22px}
+.hero-right{padding:18px; display:flex; flex-direction:column; gap:12px}
+
+.kicker{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.chip{
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(247,178,196,.30);
+    background: rgba(247,178,196,.10);
+    font-size:12px;
+    color: var(--washi);
+}
+.chip.badge-open{
+    border-color: var(--ok-border);
+    background: var(--ok);
+}
+.chip.badge-closed{
+    border-color: var(--bad-border);
+    background: var(--bad);
+}
+
+h1{margin:12px 0 10px; font-size:38px; line-height:1.1}
+p{margin:0; color:var(--muted); line-height:1.55}
+.muted{color:var(--muted)}
+.small{font-size:12px; color:var(--muted)}
+
+.hero-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:12px; margin-top:16px;
+}
+@media (max-width:520px){
+    .hero-grid{grid-template-columns:1fr}
+    h1{font-size:32px}
+}
+
+.pill{
+    padding:14px;
+    border-radius:16px;
+    border:1px solid rgba(255,244,246,.14);
+    background: rgba(10,11,16,.28);
+}
+.pill h3{margin:0 0 6px; font-size:14px}
+
+.cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+
+.section{padding:10px 0 18px}
+.section-title{
+    display:flex; align-items:flex-end; justify-content:space-between;
+    gap:10px; margin:8px 0 12px;
+}
+.section-title h2{margin:0; font-size:20px}
+.section-title span{color:var(--muted); font-size:13px}
+
+.grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+@media (max-width:900px){ .grid-3{grid-template-columns:1fr} }
+
+.grid-2{display:grid; grid-template-columns: 1fr 1fr; gap:12px}
+@media (max-width:900px){ .grid-2{grid-template-columns:1fr} }
+
+.feature{padding:16px}
+.feature h3{margin:0 0 8px; font-size:15px}
+.feature p{font-size:13px}
+
+.section-head{display:flex; align-items:flex-end; justify-content:space-between}
+.section-head h2{margin:0; font-size:16px}
+.section-head span{color:var(--muted); font-size:13px}
+
+.gallery{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.gallery img{
+    width:100%; height:160px; object-fit:cover;
+    border-radius:16px;
+    border:1px solid rgba(255,244,246,.16);
+    filter: saturate(1.08) contrast(1.05);
+}
+
+.photo{padding:14px}
+.photo img{width:100%; border-radius:16px; border:1px solid rgba(255,244,246,.16)}
+.pad{padding:16px}
+
+form{display:grid; gap:10px}
+label span{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+
+input, textarea{
+    width:100%;
+    background: rgba(10,11,16,.35);
+    border:1px solid rgba(255,244,246,.14);
+    color: var(--text);
+    padding:12px 12px;
+    border-radius:14px;
+    outline:none;
+}
+input:focus, textarea:focus{
+    border-color: rgba(247,178,196,.45);
+    box-shadow: 0 0 0 4px rgba(247,178,196,.10);
+}
+textarea{min-height:120px; resize:vertical}
+
+.alert{
+    padding:12px 12px; border-radius:14px;
+    border:1px solid rgba(247,178,196,.35);
+    background: rgba(247,178,196,.08);
+    color: var(--washi);
+    margin-bottom:10px;
+}
+.alert.bad{
+    border-color: rgba(239,68,68,.35);
+    background: rgba(239,68,68,.08);
+    color:#fecaca;
+}
+.alert.ok{
+    border-color: rgba(22,163,74,.35);
+    background: rgba(22,163,74,.10);
+    color:#dcfce7;
+}
+
+.note{
+    margin-top:14px;
+    padding:12px;
+    border-radius:14px;
+    border:1px solid rgba(247,178,196,.35);
+    background: rgba(255,244,246,.06);
+    color: var(--washi);
+    font-size:13px;
+    line-height:1.5;
+}
+
+.footer{
+    margin-top: 10px;
+    padding:18px 0 30px;
+    border-top:1px solid rgba(255,244,246,.14);
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* Opcional: flash wrap (si usas Flask flash) */
+.flash-wrap{margin: 12px 0 0}
+
+/* Mejora visual para galerías: cuadrícula uniforme y sin brincos */
+.gallery img{
+    aspect-ratio: 4 / 3;  /* todas con proporción consistente */
+    height: auto;         /* la altura la define el aspect-ratio */
+    object-fit: cover;    /* recorta bonito sin deformar */
+}
+
+.feature h3{
+  letter-spacing:.2px;
+}
+.feature{
+  position:relative;
+}
+.feature::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius: var(--r);
+  pointer-events:none;
+  background: radial-gradient(700px 240px at 10% 0%, rgba(247,178,196,.10), transparent 60%);
+}
+

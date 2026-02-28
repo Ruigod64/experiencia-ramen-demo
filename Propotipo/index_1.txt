@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Experiencia Ramen en Mazatlán. Ramen, snacks y bebidas asiáticas en Plaza Delfín." />
+  <title>Experiencia Ramen | Mazatlán</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Inicio">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <strong>Experiencia Ramen</strong>
+        <span>Mazatlán, Sin. | Plaza Delfín</span>
+      </div>
+    </a>
+
+<!-- México × Corea -->
+<div class="mxjp" aria-label="México por Corea">
+  <div class="flag" title="México" aria-hidden="true">
+    <svg viewBox="0 0 28 18" width="28" height="18" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="18" fill="#ffffff"/>
+      <rect width="9.33" height="18" x="0" y="0" fill="#006847"/>
+      <rect width="9.33" height="18" x="18.67" y="0" fill="#ce1126"/>
+      <circle cx="14" cy="9" r="2.1" fill="#b08d57" opacity=".85"/>
+    </svg>
+  </div>
+
+  <span class="tag">México × Corea</span>
+
+  <div class="flag" title="Corea del Sur" aria-hidden="true">
+    <svg viewBox="0 0 28 18" width="28" height="18" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="18" fill="#ffffff"/>
+
+      <!-- Taegeuk simplificado -->
+      <circle cx="14" cy="9" r="4" fill="#c60c30"/>
+      <path d="M14 5 A4 4 0 0 0 14 13 A2 2 0 0 1 14 5" fill="#003478"/>
+
+      <!-- Trigramas simplificados -->
+      <rect x="3" y="3" width="4" height="0.7" fill="#000"/>
+      <rect x="3" y="4.5" width="4" height="0.7" fill="#000"/>
+      <rect x="3" y="6" width="4" height="0.7" fill="#000"/>
+
+      <rect x="21" y="11" width="4" height="0.7" fill="#000"/>
+      <rect x="21" y="12.5" width="4" height="0.7" fill="#000"/>
+      <rect x="21" y="14" width="4" height="0.7" fill="#000"/>
+    </svg>
+  </div>
+</div>
+
+    <div class="nav-actions">
+      <a class="btn" href="{{ maps_url }}" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn primary" href="#top">Recomendados</a>
+      <a class="btn" href="#ubicacion">Ubicación</a>
+      <a class="btn" href="#fotos">Fotos</a>
+
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, msg in messages %}
+          <div class="alert {{ 'ok' if category == 'ok' else 'bad' }}">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="hero">
+    <div class="card hero-left">
+      <div class="kicker">
+        <span>Nuevo local</span>
+        <span class="chip">Sakura vibes</span>
+        <span class="chip" id="openBadge">Verificando horario…</span>
+      </div>
+
+      <h1>Ramen rico, rápido y con vibra japonesa en Plaza Delfín</h1>
+      <p>
+        Ramen caliente, opciones picantes, snacks asiáticos y bebidas importadas.
+        Ideal para comer aquí o llevar.
+      </p>
+
+      <div class="hero-grid">
+        <div class="pill">
+          <h3>Dirección</h3>
+          <div id="apiAddress">{{ address }}</div>
+        </div>
+
+        <div class="pill">
+          <h3>Horario</h3>
+          <div>Mié a Mar: 11:00 a 20:30</div>
+          <div class="small">Si cambian horarios, actualiza esta sección.</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="{{ maps_url }}" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        <a class="btn" href="#fotos">Ver fotos</a>
+      </div>
+    </div>
+
+    <aside class="card hero-right">
+      <div class="section-head">
+        <h2>Fotos reales</h2>
+        <span>Galería con tus imágenes</span>
+      </div>
+
+      <div class="gallery">
+        <img src="/static/assets/estante_ramen.png" alt="Estante con ramen" loading="lazy">
+        <img src="/static/assets/combo_snacks.png" alt="Combo de snacks y ramen" loading="lazy">
+        <img src="/static/assets/uvas_bongbong.png" alt="Bebida coreana de uva" loading="lazy">
+        <img src="/static/assets/pokemon_gummies.png" alt="Dulces temáticos" loading="lazy">
+      </div>
+
+      <div class="pill tip">
+        <h3>Tip rápido</h3>
+        <div>Si pides ramen picante, acompaña con bebida fría para balancear.</div>
+      </div>
+    </aside>
+  </section>
+
+<section id="top" class="section">
+  <div class="section-title">
+    <h2>Recomendados hoy</h2>
+    <span>Lo que más se mueve en tienda</span>
+  </div>
+
+  <div class="grid-3">
+    {% for item in picks %}
+      <div class="card feature">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="picante" class="section">
+  <div class="section-title">
+    <h2>Niveles de picante</h2>
+    <span>Elige sin sufrir</span>
+  </div>
+
+  <div class="grid-3">
+    <div class="card feature">
+      <h3>Suave</h3>
+      <p>Sabor, cero drama. Ideal para empezar.</p>
+    </div>
+    <div class="card feature">
+      <h3>Medio</h3>
+      <p>Picante rico. Buen balance para la mayoría.</p>
+    </div>
+    <div class="card feature">
+      <h3>🔥 Alto</h3>
+      <p>Solo si te gusta sudar. Combínalo con bebida fría.</p>
+    </div>
+  </div>
+</section>
+
+<section id="como-comprar" class="section">
+  <div class="section-title">
+    <h2>Compra rápida en 3 pasos</h2>
+    <span>Modo tienda de conveniencia</span>
+  </div>
+
+  <div class="grid-3">
+    <div class="card feature">
+      <h3>1) Elige</h3>
+      <p>Ramen, snacks, bebidas. Hay variedad japonesa y coreana.</p>
+    </div>
+    <div class="card feature">
+      <h3>2) Arma tu combo</h3>
+      <p>Ramen + snack + bebida. Sale redondo.</p>
+    </div>
+    <div class="card feature">
+      <h3>3) Paga y listo</h3>
+      <p>Compra rápida, para llevar o comer cerca.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion" class="section">
+  <div class="section-title">
+    <h2>Ubicación y horario</h2>
+    <span>Para llegar sin vueltas</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card pad">
+      <h3>Dirección</h3>
+      <p class="muted">{{ address }}</p>
+
+      <h3 style="margin-top:16px">Horario</h3>
+      <p class="muted">Mié a Mar: 11:00 a 20:30</p>
+
+      <a class="btn primary" href="{{ maps_url }}" target="_blank" rel="noopener" style="margin-top:14px">
+        Abrir en Google Maps
+      </a>
+
+      <div class="note">
+        Tip: Si vienes por algo picante, lleva bebida fría para balancear.
+      </div>
+    </div>
+
+    <div class="card pad">
+      <h3>Qué encontrarás</h3>
+      <p class="muted">Ramen, snacks asiáticos, dulces y bebidas importadas. Ideal para probar cosas nuevas.</p>
+
+      <div class="pill" style="margin-top:12px">
+        <h3>Recomendación</h3>
+        <div class="small">Si es tu primera vez: Shin Gold + bebida uva + gomitas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <section id="fotos" class="section">
+    <div class="section-title">
+      <h2>Comparte tus fotos</h2>
+      <span>Sube una foto del lugar</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card pad">
+        <form method="post" action="/subir-foto" enctype="multipart/form-data">
+          <label>
+            <span>Selecciona una foto (PNG, JPG, WEBP)</span>
+            <input type="file" name="foto" accept=".png,.jpg,.jpeg,.webp" required>
+          </label>
+          <button class="btn primary" type="submit">Subir foto</button>
+          <div class="small">Máximo 10 MB. Se guarda en el servidor.</div>
+        </form>
+      </div>
+
+      <div class="card pad">
+        <h3>Galería de la comunidad</h3>
+        <p class="muted">Fotos subidas por visitantes.</p>
+
+        {% if uploads and uploads|length > 0 %}
+          <div class="gallery" style="margin-top:10px">
+            {% for img in uploads %}
+              <img src="/static/uploads/{{ img }}" alt="Foto de visitante" loading="lazy">
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="note">Aún no hay fotos subidas. Sé el primero.</div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer class="footer">
+    <div>© Experiencia Ramen · HTML/CSS/JS con backend Python (Flask)</div>
+  </footer>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

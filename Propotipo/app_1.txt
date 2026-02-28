@@ -1,0 +1,120 @@
+import os
+from datetime import datetime
+from flask import Flask, render_template, request, redirect, url_for, jsonify, flash
+from werkzeug.utils import secure_filename
+
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+UPLOAD_FOLDER = os.path.join(APP_DIR, "static", "uploads")
+
+ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp"}
+
+MAPS_URL = "https://www.google.com/maps/place/EXPERIENCIA+RAMEN/@23.2432207,-106.422803,20.37z/data=!4m6!3m5!1s0x869f536020170fef:0x9548cda7021a7348!8m2!3d23.2431892!4d-106.422744!16s%2Fg%2F11myr31tm8?entry=ttu&g_ep=EgoyMDI2MDIyMi4wIKXMDSoASAFQAw%3D%3D"
+
+ADDRESS = "Plaza Delfín en Carretera Internacional Norte, Kilometro 2 #3019, Local 16, Periodista, 82120 Mazatlán, Sin."
+HOURS = {
+    "miércoles": "11:00–20:30",
+    "jueves": "11:00–20:30",
+    "viernes": "11:00–20:30",
+    "sábado": "11:00–20:30",
+    "domingo": "11:00–20:30",
+    "lunes": "11:00–20:30",
+    "martes": "11:00–20:30",
+}
+
+
+def allowed_file(filename: str) -> bool:
+    if "." not in filename:
+        return False
+    ext = filename.rsplit(".", 1)[1].lower()
+    return ext in ALLOWED_EXTENSIONS
+
+
+def list_uploaded_images() -> list[str]:
+    if not os.path.exists(UPLOAD_FOLDER):
+        return []
+    files = []
+    for name in os.listdir(UPLOAD_FOLDER):
+        path = os.path.join(UPLOAD_FOLDER, name)
+        if os.path.isfile(path) and allowed_file(name):
+            files.append(name)
+    # Ordena por nombre para que lo más nuevo quede al final si usamos timestamp
+    files.sort()
+    return files
+
+
+app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY")
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024  # 10 MB
+
+
+@app.get("/")
+def home():
+    uploads = list_uploaded_images()
+
+    picks = [
+        {"title": "Ramen Shin Black", "desc": "Sabor intenso, favorito del público."},
+        {"title": "Shin Gold", "desc": "Picante equilibrado, muy buen caldo."},
+        {"title": "Buldak (spicy)", "desc": "Para valientes. Nivel alto."},
+        {"title": "Bebida BongBong uva", "desc": "Dulce, fría, perfecta para picante."},
+        {"title": "Gomitas temáticas", "desc": "Snack divertido para regalo."},
+        {"title": "Combo rápido", "desc": "Ramen + snack + bebida en 1 compra."},
+    ]
+
+    return render_template(
+        "index.html",
+        maps_url=MAPS_URL,
+        address=ADDRESS,
+        hours=HOURS,
+        uploads=uploads,
+        picks=picks,
+    )
+
+
+
+@app.post("/subir-foto")
+def subir_foto():
+    if "foto" not in request.files:
+        flash("No se encontró el archivo.", "bad")
+        return redirect(url_for("home") + "#fotos")
+
+    file = request.files["foto"]
+    if file.filename == "":
+        flash("Selecciona una foto antes de subir.", "bad")
+        return redirect(url_for("home") + "#fotos")
+
+    if not allowed_file(file.filename):
+        flash("Formato no permitido. Usa PNG, JPG, JPEG o WEBP.", "bad")
+        return redirect(url_for("home") + "#fotos")
+
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+
+    original = secure_filename(file.filename)
+    ext = original.rsplit(".", 1)[1].lower()
+
+    # Nombre único con timestamp
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+    new_name = f"experiencia_ramen_{stamp}.{ext}"
+
+    save_path = os.path.join(app.config["UPLOAD_FOLDER"], new_name)
+    file.save(save_path)
+
+    flash("Foto subida correctamente. Gracias por compartir.", "ok")
+    return redirect(url_for("home") + "#fotos")
+
+
+@app.get("/api/info")
+def info_api():
+    return jsonify(
+        {
+            "nombre": "Experiencia Ramen",
+            "direccion": ADDRESS,
+            "horario": HOURS,
+            "maps": MAPS_URL,
+        }
+    )
+
+
+if __name__ == "__main__":
+    # debug=True solo para desarrollo
+    app.run(host="127.0.0.1", port=5000, debug=True)
